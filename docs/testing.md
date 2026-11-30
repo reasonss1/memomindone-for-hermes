@@ -18,3 +18,6 @@ uv pip install -r requirements-mcp.txt
 2. 调两次不同的眼镜音量。每次运行 memo-hermes volume 核对眼镜或 App 报告的值。
 3. 将 App 的 SSE 聊天地址设为完整 Chat Completions URL。使用一句非私密语句，在真实 Hermes profile 中确认收到请求，随后确认手机或眼镜呈现回复。
 4. 撤销该设备。确认重连和聊天请求都失效，已有聊天流终止。
+
+
+实机观察到 Android App 的设备 WSS 可完成 Gateway v3 签名配对。对话曾在保存新地址后仍走原助手，重新打开 App 的 OpenClaw 功能后，隔离 Hermes 收到了手机请求并生成回复。设备音量需以实机读回为准，调用成功或收到确认帧本身不足以认定音量已读出。

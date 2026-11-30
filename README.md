@@ -1,6 +1,6 @@
 # MemoMindOne for Hermes
 
-让 MemoMind One 的手机 App 通过 OpenClaw 兼容接口接入 Hermes Agent。App 通过设备 WebSocket 注册和配对，通过独立的 HTTP SSE 地址发送聊天文字并接收流式回复。设备控制目前提供只读音量查询。
+让 MemoMind One 的手机 App 通过 OpenClaw 兼容接口接入 Hermes Agent。App 通过设备 WebSocket 注册和配对，通过独立的 HTTP SSE 地址发送聊天文字并接收流式回复。已验证 Android App 的实机语音对话。只读音量查询仍为实验功能，当前测试机的回包尚未解码。
 
 ## 安装
 
@@ -42,6 +42,8 @@ memo-hermes serve --persist --proxy-ws-port 18791 --proxy-chat-port 18794
 | Gateway WS 地址 | wss://你的专用域名/memomind/ws |
 | SSE 聊天地址 | https://你的专用域名/v1/chat/completions |
 | Access Token | 通过 memo-hermes new-access 在私密终端生成并复制，两个接口共用 |
+
+保存后，如果对话仍进入 Memo AI，关闭并重新打开 App 的 OpenClaw 功能，再试一次。测试连接按钮检查设备 WebSocket。发起对话才能验证 SSE 地址。
 
 ### 配对和验证
 
