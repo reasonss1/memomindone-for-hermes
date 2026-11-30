@@ -1,0 +1,20 @@
+# Import only within a dedicated, existing HTTPS site on the bridge host, on a controlled private network.
+# This snippet has no ACL, connection/rate limiting or handshake timeouts; enforce them separately at the edge.
+# One import argument: the node-only backend (e.g. 127.0.0.1:18791). Never use the local API port.
+@memomind_node {
+	protocol https
+	method GET
+	path /memomind/ws
+	header Upgrade websocket
+	not header Origin *
+}
+log_skip
+route {
+	reverse_proxy @memomind_node {args[0]} {
+		header_up Host {upstream_hostport}
+		header_up X-Forwarded-Proto https
+		header_up -Authorization
+		header_up -Cookie
+	}
+	respond 404
+}

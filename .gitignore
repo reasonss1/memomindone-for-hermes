@@ -1,0 +1,17 @@
+.research/
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key
+state/
+/test-results.txt
+*.token
+/build/
+/dist/

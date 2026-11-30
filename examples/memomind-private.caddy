@@ -1,0 +1,36 @@
+# Import only in a dedicated HTTPS site on a controlled private network.
+# Enforce source, rate, concurrency, and handshake limits at the edge.
+@device_ws {
+    method GET
+    protocol https
+    path /memomind/ws
+    header Upgrade websocket
+    not header Origin *
+}
+@device_chat {
+    method POST
+    protocol https
+    path /v1/chat/completions
+    not header Origin *
+}
+
+log_skip
+route {
+    reverse_proxy @device_ws 127.0.0.1:18791 {
+        header_up Host {upstream_hostport}
+        header_up X-Forwarded-Proto https
+        header_up -Authorization
+        header_up -Cookie
+    }
+    reverse_proxy @device_chat 127.0.0.1:18794 {
+        header_up Host {upstream_hostport}
+        header_up X-Forwarded-Proto https
+        header_up -Cookie
+        flush_interval -1
+        transport http {
+            dial_timeout 2s
+            response_header_timeout 25s
+        }
+    }
+    respond 404
+}
